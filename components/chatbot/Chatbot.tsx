@@ -2,15 +2,24 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Send, MessageCircle, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useChatStore } from '@/store/chatStore';
 import { ChatMessage } from '@/types';
 import { generateId } from '@/lib/utils';
 
 export default function Chatbot() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { messages, addMessage, isLoading, setIsLoading, clearMessages, updateMessage } = useChatStore();
+  const isSellPage = pathname === '/sell';
+  const buttonPosition = isSellPage
+    ? 'bottom-[calc(8rem+env(safe-area-inset-bottom))]'
+    : 'bottom-20';
+  const windowPosition = isSellPage
+    ? 'bottom-[calc(8rem+env(safe-area-inset-bottom))]'
+    : 'bottom-24';
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -135,7 +144,7 @@ export default function Chatbot() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-20 right-4 bg-gradient-to-r from-orange-500 to-red-600 text-black p-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 z-40"
+          className={`fixed ${buttonPosition} right-4 bg-gradient-to-r from-orange-500 to-red-600 text-black p-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 z-40`}
           aria-label="Open chat"
         >
           <MessageCircle size={24} />
@@ -144,7 +153,7 @@ export default function Chatbot() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 w-96 bg-white rounded-lg shadow-2xl flex flex-col z-50 h-96 max-w-full">
+        <div className={`fixed ${windowPosition} right-4 w-96 bg-white rounded-lg shadow-2xl flex flex-col z-50 h-96 max-w-full`}>
           {/* Header */}
           <div className="bg-gradient-to-r from-orange-600 to-red-600 text-white p-4 rounded-t-lg flex justify-between items-center">
             <h3 className="font-bold text-lg">Ease Assistant</h3>
