@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Mail, Lock, LogIn } from 'lucide-react';
@@ -14,7 +14,14 @@ export default function SignInPage() {
     password: '',
   });
   const [error, setError] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('accountDeleted') === 'true') {
+      setStatusMessage('Your account and its data have been permanently deleted.');
+    }
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -60,6 +67,11 @@ export default function SignInPage() {
 
           {/* Form */}
           <div className="px-6 py-8">
+            {statusMessage && (
+              <div role="status" className="mb-6 rounded-lg border border-green-200 bg-green-50 p-4">
+                <p className="text-sm font-medium text-green-800">{statusMessage}</p>
+              </div>
+            )}
             {error && (
               <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
                 <p className="text-red-800 text-sm font-medium">{error}</p>

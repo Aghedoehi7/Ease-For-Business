@@ -1,6 +1,7 @@
 
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { prisma } from "@/lib/prisma";
 
 
 // 🔐 Secret (must exist in .env.local)
@@ -76,9 +77,20 @@ export async function requireAuth(req: Request) {
     throw new Error("Unauthorized");
   }
 
+  let user: { id: string; email: string };
   try {
-    return await verifyToken(token);
-  } catch (err) {
+    user = await verifyToken(token);
+  } catch {
     throw new Error("Unauthorized");
   }
+
+  const existingUser = await prisma.user.findUnique({
+    where: { id: user.id },
+    select: { id: true },
+  });
+  if (!existingUser) {
+    throw new Error("Unauthorized");
+  }
+
+  return user;
 }

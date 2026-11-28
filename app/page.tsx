@@ -57,24 +57,6 @@ export default function Home() {
     { label: 'Customer Satisfaction', value: '98%' },
   ];
 
-  const testimonials = [
-    {
-      name: 'Chioma Okafor',
-      business: 'Elegant Fashion Store, Lagos',
-      text: 'Ease has transformed how I manage my inventory. I can now track stock from anywhere and the AI chatbot helps me with quick business decisions.'
-    },
-    {
-      name: 'Emeka Nwosu',
-      business: 'Tech Supplies, Abuja',
-      text: 'The real-time inventory alerts have helped me reduce stockouts. My customers are always happy because I never run out of stock.'
-    },
-    {
-      name: 'Folake Adeyemi',
-      business: 'Beauty Essentials, Ibadan',
-      text: 'Simple, powerful, and affordable. Ease is exactly what a small business like mine needs to scale up efficiently.'
-    },
-  ];
-
   return (
     <>
       {/* Hero Section */}
@@ -143,24 +125,6 @@ export default function Home() {
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="bg-white py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-12">
-            What Nigerian Entrepreneurs Say
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="bg-gradient-to-br from-orange-50 to-red-50 rounded-lg shadow p-8">
-                <p className="text-gray-700 mb-4 italic">&quot;{testimonial.text}&quot;</p>
-                <p className="font-bold text-gray-900">{testimonial.name}</p>
-                <p className="text-sm text-gray-600">{testimonial.business}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

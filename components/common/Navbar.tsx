@@ -74,15 +74,19 @@ export default function Navbar() {
 
             {authUser ? (
               <div className="flex items-center gap-4 pl-8 border-l border-orange-400">
-                <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-[#FF6A00] text-white rounded-full flex items-center justify-center font-bold text-sm">
-                    {authUser.name.charAt(0).toUpperCase()}
+              <Link
+                href="/profile"
+                className="flex items-center gap-2 rounded-lg p-1 transition hover:bg-orange-50"
+                aria-label="View account profile"
+              >
+                  <div className="w-8 h-8 bg-[#FF6A00] text-white rounded-full flex items-center justify-center font-bold text-sm">
+                  {authUser.name.charAt(0).toUpperCase()}
                   </div>
-                  <div className="hidden lg:block">
-                    <p className="text-sm font-semibold">{authUser.name}</p>
-                    <p className="text-xs text-black">{authUser.businessName}</p>
-                  </div>
+                <div className="hidden lg:block">
+                  <p className="text-sm font-semibold">{authUser.name}</p>
+                  <p className="text-xs text-black">{authUser.businessName}</p>
                 </div>
+              </Link>
                 <button
                   onClick={handleLogout}
                   className="bg-gradient-to-r from-[#FF6A00] to-[#FF8A00] text-white px-3 py-1 rounded-lg text-sm font-semibold hover:opacity-95 transition-all flex items-center gap-1 shadow-md"
@@ -142,7 +146,11 @@ export default function Navbar() {
             {authUser ? (
               <>
                 <div className="px-3 py-3 border-t border-orange-400 mt-4">
-                  <div className="flex items-center gap-2 mb-3">
+                  <Link
+                    href="/profile"
+                    className="flex items-center gap-2 rounded-lg p-1 transition hover:bg-orange-50"
+                    onClick={() => setIsOpen(false)}
+                  >
                       <div className="w-8 h-8 bg-[#FF6A00] text-white rounded-full flex items-center justify-center font-bold text-sm">
                       {authUser.name.charAt(0).toUpperCase()}
                     </div>
@@ -150,7 +158,7 @@ export default function Navbar() {
                       <p className="text-sm font-semibold">{authUser.name}</p>
                       <p className="text-xs text-black">{authUser.businessName}</p>
                     </div>
-                  </div>
+                  </Link>
                 </div>
                 <button
                   onClick={handleLogout}

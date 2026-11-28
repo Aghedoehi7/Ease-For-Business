@@ -5,6 +5,7 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import Chatbot from "@/components/chatbot/Chatbot";
 import SettingsProvider from "@/components/settings/SettingsProvider";
+import SessionExpiryGuard from "@/components/auth/SessionExpiryGuard";
 
 const geistSans = Inter({
   variable: "--font-geist-sans",
@@ -43,6 +44,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
         <SettingsProvider>
+          <SessionExpiryGuard />
           <Navbar />
           <main className="flex-1 pt-16 md:pt-20">
             {children}

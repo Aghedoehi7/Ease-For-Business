@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { verifyToken } from "./auth";
+import { prisma } from "./prisma";
 
 export async function getCurrentUser() {
   try {
@@ -9,7 +10,13 @@ export async function getCurrentUser() {
     if (!token) return null;
 
     const user = await verifyToken(token);
-    return { userId: user.id, email: user.email };
+    const existingUser = await prisma.user.findUnique({
+      where: { id: user.id },
+      select: { id: true, email: true },
+    });
+    if (!existingUser) return null;
+
+    return { userId: existingUser.id, email: existingUser.email };
   } catch (err) {
     return null;
   }
