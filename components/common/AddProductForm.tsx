@@ -15,36 +15,33 @@ export default function AddProductForm({ onClose, onSubmit, initialProduct }: Ad
   const [formData, setFormData] = useState({
     name: initialProduct?.name || '',
     description: initialProduct?.description || '',
-    price: initialProduct?.price || 0,
-    costPrice: initialProduct?.costPrice ?? '',
-    quantity: initialProduct?.quantity || 0,
+    price: initialProduct ? String(initialProduct.price) : '',
+    costPrice: initialProduct?.costPrice == null ? '' : String(initialProduct.costPrice),
+    quantity: initialProduct ? String(initialProduct.quantity) : '',
     sku: initialProduct?.sku || '',
     category: initialProduct?.category || '',
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: name === 'price' || name === 'costPrice' || name === 'quantity'
-        ? value === '' ? '' : parseFloat(value)
-        : value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const price = Number(formData.price);
     const costPrice = formData.costPrice === '' ? Number.NaN : Number(formData.costPrice);
+    const quantity = formData.quantity === '' ? Number.NaN : Number(formData.quantity);
 
     if (
       !formData.name ||
       !formData.sku ||
-      !Number.isFinite(formData.price) ||
-      formData.price <= 0 ||
+      !Number.isFinite(price) ||
+      price <= 0 ||
       !Number.isFinite(costPrice) ||
       costPrice < 0 ||
-      !Number.isInteger(formData.quantity) ||
-      formData.quantity < 0
+      !Number.isInteger(quantity) ||
+      quantity < 0
     ) {
       alert('Please fill in all required fields with valid values');
       return;
@@ -53,7 +50,9 @@ export default function AddProductForm({ onClose, onSubmit, initialProduct }: Ad
     const product: Product = {
       id: initialProduct?.id || generateId(),
       ...formData,
+      price,
       costPrice,
+      quantity,
       createdAt: initialProduct?.createdAt || new Date(),
       updatedAt: new Date(),
     };
@@ -153,7 +152,7 @@ export default function AddProductForm({ onClose, onSubmit, initialProduct }: Ad
               <input
                 type="number"
                 name="price"
-                value={formData.price || 0}
+                value={formData.price}
                 onChange={handleChange}
                 placeholder="0.00"
                 step="0.01"
@@ -185,7 +184,7 @@ export default function AddProductForm({ onClose, onSubmit, initialProduct }: Ad
               <input
                 type="number"
                 name="quantity"
-                value={formData.quantity || 0}
+                value={formData.quantity}
                 onChange={handleChange}
                 placeholder="0"
                 min="0"
