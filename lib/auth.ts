@@ -4,8 +4,20 @@ import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
 
 
-// 🔐 Secret (must exist in .env.local)
-const JWT_SECRET = process.env.JWT_SECRET || "change-me";
+const MIN_JWT_SECRET_LENGTH = 32;
+
+export function isJwtSecretConfigured() {
+  const secret = process.env.JWT_SECRET;
+  return !!secret && secret.trim().length >= MIN_JWT_SECRET_LENGTH;
+}
+
+function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.trim().length < MIN_JWT_SECRET_LENGTH) {
+    throw new Error(`JWT_SECRET must be configured with at least ${MIN_JWT_SECRET_LENGTH} characters`);
+  }
+  return secret;
+}
 
 // ======================
 // PASSWORD HELPERS
@@ -27,7 +39,7 @@ export async function signToken(payload: { userId: string; email: string }) {
   return new Promise<string>((resolve, reject) => {
     jwt.sign(
       payload,
-      JWT_SECRET,
+      getJwtSecret(),
       { algorithm: "HS256", expiresIn: "7d" },
       (err, token) => {
         if (err || !token) {
@@ -42,7 +54,7 @@ export async function signToken(payload: { userId: string; email: string }) {
 
 export async function verifyToken(token: string) {
   return new Promise<{ id: string; email: string }>((resolve, reject) => {
-    jwt.verify(token, JWT_SECRET, (err, decoded) => {
+    jwt.verify(token, getJwtSecret(), { algorithms: ["HS256"] }, (err, decoded) => {
       if (err) {
         reject(err);
         return;
@@ -76,6 +88,8 @@ export async function requireAuth(req: Request) {
   if (!token) {
     throw new Error("Unauthorized");
   }
+
+  getJwtSecret();
 
   let user: { id: string; email: string };
   try {

@@ -4,5 +4,6 @@
       "fileMatch": ["/package.json", "package.json"],
       "schema": {}
     }
-  ]
+  ],
+  "debug.javascript.autoAttachFilter": "disabled"
 }

@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
-import { verifyPassword, signToken } from "@/lib/auth";
+import { isJwtSecretConfigured, verifyPassword, signToken } from "@/lib/auth";
 
 export async function POST(req: Request) {
+  if (!isJwtSecretConfigured()) {
+    console.error("Authentication unavailable: configure JWT_SECRET with at least 32 characters.");
+    return NextResponse.json(
+      { error: "Authentication is temporarily unavailable. Please try again later." },
+      { status: 503 }
+    );
+  }
+
   if (!isDatabaseConfigured()) {
     console.error("Authentication unavailable: DATABASE_URL is not configured.");
     return NextResponse.json(

@@ -17,6 +17,7 @@ model User {
   password     String
   name         String?
   businessName String?
+  role         String    @default("user")
   isSubscribed Boolean   @default(false)
   subscribedAt DateTime?
   createdAt    DateTime  @default(now())

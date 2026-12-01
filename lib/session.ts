@@ -12,11 +12,11 @@ export async function getCurrentUser() {
     const user = await verifyToken(token);
     const existingUser = await prisma.user.findUnique({
       where: { id: user.id },
-      select: { id: true, email: true },
+      select: { id: true, email: true, role: true },
     });
     if (!existingUser) return null;
 
-    return { userId: existingUser.id, email: existingUser.email };
+    return { userId: existingUser.id, email: existingUser.email, role: existingUser.role };
   } catch (err) {
     return null;
   }

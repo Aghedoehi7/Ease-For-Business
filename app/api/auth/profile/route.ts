@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
-import { hashPassword, requireAuth, signToken, verifyPassword } from '@/lib/auth';
+import { hashPassword, isJwtSecretConfigured, requireAuth, signToken, verifyPassword } from '@/lib/auth';
 import { isDatabaseConfigured, prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
@@ -44,6 +44,11 @@ export async function GET(req: Request) {
 }
 
 export async function PATCH(req: Request) {
+  if (!isJwtSecretConfigured()) {
+    console.error('Profile updates unavailable: configure JWT_SECRET with at least 32 characters.');
+    return NextResponse.json({ error: 'Profile updates are temporarily unavailable.' }, { status: 503 });
+  }
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ error: 'Profile updates are unavailable.' }, { status: 503 });
   }

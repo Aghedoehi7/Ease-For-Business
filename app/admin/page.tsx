@@ -4,31 +4,6 @@ import { Users, Activity, Sparkles, ArrowRight } from 'lucide-react';
 import { getCurrentUser } from '@/lib/session';
 import { prisma } from '@/lib/prisma';
 
-async function isManagementEmail(email: string | null | undefined) {
-  const configuredAdminEmails = (process.env.ADMIN_EMAILS || 'admin@easeforbusiness.com')
-    .split(',')
-    .map((value) => value.trim().toLowerCase())
-    .filter(Boolean);
-
-  const isConfiguredAdmin = !!email && configuredAdminEmails.includes(email.toLowerCase());
-
-  if (isConfiguredAdmin) {
-    return true;
-  }
-
-  if (!email || process.env.ADMIN_EMAILS) {
-    return false;
-  }
-
-  const firstUser = await prisma.user.findFirst({
-    where: {},
-    orderBy: { createdAt: 'asc' },
-    select: { email: true },
-  });
-
-  return !!firstUser?.email && firstUser.email.toLowerCase() === email.toLowerCase();
-}
-
 async function getAdminOverview() {
   const [totalUsers, activeUsers, subscribedUsers] = await Promise.all([
     prisma.user.count(),
@@ -56,7 +31,7 @@ export default async function AdminPage() {
     redirect('/auth/signin');
   }
 
-  if (!(await isManagementEmail(currentUser.email))) {
+  if (currentUser.role !== 'admin') {
     redirect('/dashboard');
   }
 
