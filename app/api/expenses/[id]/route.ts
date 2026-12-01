@@ -24,6 +24,7 @@ export async function PUT(
         amount: parsed.amount,
         category: parsed.category,
         note: parsed.note,
+        createdAt: parsed.createdAt,
       },
     });
     if (updated.count !== 1) {

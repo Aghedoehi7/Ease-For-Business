@@ -102,6 +102,7 @@ export async function POST(request: NextRequest) {
         amount: parsed.amount,
         category: parsed.category,
         note: parsed.note,
+        createdAt: parsed.createdAt,
       },
       select: {
         id: true,
